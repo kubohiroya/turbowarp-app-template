@@ -1,6 +1,6 @@
 {
   "name": "@kubohiroya/turbowarp-app-template",
-  "version": "0.6.2",
+  "version": "0.6.3",
   "private": false,
   "type": "module",
   "description": "Reusable SB3 source and app shell scaffold for TurboWarp applications.",
@@ -38,7 +38,7 @@
     "@kubohiroya/turbowarp-app-shell": "^0.6.1"
   },
   "devDependencies": {
-    "@kubohiroya/sb3-toolchain": "^0.31.1",
+    "@kubohiroya/sb3-toolchain": "^0.33.4",
     "@eslint/js": "9.39.5",
     "@types/node": "24.19.4",
     "eslint": "9.39.5",

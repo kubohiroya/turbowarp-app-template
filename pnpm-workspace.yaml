@@ -1,6 +1,8 @@
 packages: []
 minimumReleaseAgeExclude:
   - '@kubohiroya/turbowarp-app-shell@0.3.0 || 0.3.1 || 0.4.0 || 0.5.0 || 0.6.0'
-  - '@kubohiroya/sb3-toolchain@0.18.0 || 0.19.0 || 0.22.0 || 0.28.1 || 0.30.0 || 0.31.1'
-  - '@kubohiroya/turbowarp-plus-editor-test@0.4.0'
+  - '@kubohiroya/sb3-toolchain@0.18.0 || 0.19.0 || 0.22.0 || 0.28.1 || 0.30.0 || 0.31.1 || 0.33.4'
+  - '@kubohiroya/turbowarp-plus-editor-test@0.4.0 || 0.6.2'
   - vite@8.4.0
+  - '@kubohiroya/turbowarp-extension-loader@0.18.1'
+  - '@kubohiroya/turbowarp-sb3-save-format@0.8.1'
