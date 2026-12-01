@@ -38,7 +38,7 @@
     "@kubohiroya/turbowarp-app-shell": "^0.6.1"
   },
   "devDependencies": {
-    "@kubohiroya/sb3-toolchain": "^0.33.4",
+    "@kubohiroya/sb3-toolchain": "^0.34.1",
     "@eslint/js": "9.39.5",
     "@types/node": "24.19.4",
     "eslint": "9.39.5",
