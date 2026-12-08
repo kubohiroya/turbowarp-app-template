@@ -16,8 +16,8 @@ importers:
         specifier: 9.39.5
         version: 9.39.5
       '@kubohiroya/sb3-toolchain':
-        specifier: ^0.34.1
-        version: 0.34.1(supports-color@7.2.0)
+        specifier: ^0.35.0
+        version: 0.35.0(supports-color@7.2.0)
       '@types/node':
         specifier: 24.19.4
         version: 24.19.4
@@ -125,8 +125,8 @@ packages:
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
 
-  '@kubohiroya/sb3-toolchain@0.34.1':
-    resolution: {integrity: sha512-ChgNGMizH2oux216/daf1Zl0AEYoiunTsg7lpO1CkLrh98smV/QGKfLG6Wa8HBHKf1mbO4p2W/0IfawbvmJX3g==}
+  '@kubohiroya/sb3-toolchain@0.35.0':
+    resolution: {integrity: sha512-qIEa1pqNO91Xzl64kg8kRM11IzfJjgryvIHZ/+lxGzizLByfROO9qp/L+yLnNW/V7oTQYAA0UOsS6oTbWi9CAg==}
     engines: {node: '>=24'}
     hasBin: true
 
@@ -1230,7 +1230,7 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.2
       '@jridgewell/sourcemap-codec': 1.6.0
 
-  '@kubohiroya/sb3-toolchain@0.34.1(supports-color@7.2.0)':
+  '@kubohiroya/sb3-toolchain@0.35.0(supports-color@7.2.0)':
     dependencies:
       '@kubohiroya/turbowarp-extension-loader': 0.18.2
       '@kubohiroya/turbowarp-extension-manifest': 0.10.0
