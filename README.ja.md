@@ -92,3 +92,19 @@ npx @kubohiroya/turbowarp-app-template /absolute/path/turbowarp-example-app /abs
 ```
 
 既存の.gitは保持し、それ以外のファイルがある出力先は拒否します。node_modules内ではコンパイル済みJavaScriptを実行します。生成したアプリはprivate: trueを維持し、npm公開用の設定は引き継ぎません。従来のソースcheckoutからのtemplate:initも使えます。
+
+## アプリ設定の形式
+
+`template:init`に渡すJSON（生成後は`config/app.json`として残ります）は、コピーを始める前に検証され、不正なら停止します。
+
+| キー                  | 必須   | 規則                                                                                                                                                                                              |
+| --------------------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `slug`                | はい   | `turbowarp-<name>-app`（小文字・数字・`-`）の形式。例: `turbowarp-example-app`。package名`@kubohiroya/<slug>`とリポジトリURLになります。                                                          |
+| `title`               | はい   | 空でない文字列。ページとREADMEの題名に使います。                                                                                                                                                  |
+| `summary`             | はい   | 文字列。説明文に使います。                                                                                                                                                                        |
+| `modes`               | はい   | `{id, label, description}`の空でない配列。`id`は重複しない空でない文字列。                                                                                                                        |
+| `plannedFeatures`     | はい   | 文字列の配列。                                                                                                                                                                                    |
+| `plannedDependencies` | はい   | 文字列の配列（空でも可）。                                                                                                                                                                        |
+| `en`                  | いいえ | 英語READMEの文面。`summary`・`plannedFeatures`・`plannedDependencies`・`modes.<id>.{label,description}`。`modes`のキーは既存のmode IDでなければなりません。省略した項目は日本語の文面になります。 |
+
+CLIのコマンド名は`create-turbowarp-app`です。生成されたプロジェクトは`private: true`のままで、`bin`・`files`・`publishConfig`とnpm公開用のscript・workflowは取り除かれます。
