@@ -1,6 +1,6 @@
 {
   "name": "@kubohiroya/turbowarp-app-template",
-  "version": "0.6.4",
+  "version": "0.6.5",
   "private": false,
   "type": "module",
   "description": "Reusable SB3 source and app shell scaffold for TurboWarp applications.",
