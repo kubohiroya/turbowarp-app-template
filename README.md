@@ -92,3 +92,19 @@ npx @kubohiroya/turbowarp-app-template /absolute/path/turbowarp-example-app /abs
 ```
 
 The CLI preserves an existing .git directory and refuses other nonempty destinations. Its JavaScript entry runs from node_modules without TypeScript execution. Generated apps keep private: true and have no npm publishing configuration. The source-checkout template:init command remains available.
+
+## App config format
+
+The JSON given to `template:init` (and kept as `config/app.json`) is validated before anything is copied; an invalid file stops the command.
+
+| key                   | required | rule                                                                                                                                                                                                                  |
+| --------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `slug`                | yes      | Must match `turbowarp-<name>-app` (lowercase letters, digits and `-`), for example `turbowarp-example-app`. It becomes the package name `@kubohiroya/<slug>` and the repository URLs.                                 |
+| `title`               | yes      | Non-empty string, used as the page title and README title.                                                                                                                                                            |
+| `summary`             | yes      | String, used as the description.                                                                                                                                                                                      |
+| `modes`               | yes      | Non-empty array of `{id, label, description}`. `id` must be a unique non-empty string.                                                                                                                                |
+| `plannedFeatures`     | yes      | Array of strings.                                                                                                                                                                                                     |
+| `plannedDependencies` | yes      | Array of strings (may be empty).                                                                                                                                                                                      |
+| `en`                  | no       | English text for the README: `summary`, `plannedFeatures`, `plannedDependencies` and `modes.<id>.{label,description}`. A `modes` key must name an existing mode ID. Anything omitted falls back to the Japanese text. |
+
+The CLI is installed as `create-turbowarp-app`. The generated project keeps `private: true` and drops the `bin`, `files` and `publishConfig` fields, the npm release scripts and the release workflow.
