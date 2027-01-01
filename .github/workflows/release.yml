@@ -1,8 +1,12 @@
 name: Release
 
+# A push to main releases when npm does not have the package.json version yet, and creates the
+# v<version> tag itself. So merging a version bump publishes it; other merges release nothing.
+# A pushed v<version> tag releases too.
 on:
   push:
     tags: ['v*']
+    branches: [main]
   workflow_dispatch:
     inputs:
       tag:
@@ -13,11 +17,53 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: release-${{ github.repository }}
+  cancel-in-progress: false
+
 jobs:
-  publish:
-    runs-on: ubuntu-24.04
+  target:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
     permissions:
       contents: read
+    outputs:
+      release: ${{ steps.decide.outputs.release }}
+      tag: ${{ steps.decide.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: Decide whether this push releases
+        id: decide
+        shell: bash
+        env:
+          REQUESTED_TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          name="$(node -p "require('./package.json').name")"
+          version="$(node -p "require('./package.json').version")"
+          release=true
+          tag="v$version"
+          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
+            tag="$REQUESTED_TAG"
+          elif [ "$GITHUB_REF_TYPE" = tag ]; then
+            tag="$GITHUB_REF_NAME"
+          else
+            # Read the whole list: a registry failure must stop here, not look like a new version.
+            npm view "$name" versions --json --prefer-online > "$RUNNER_TEMP/versions.json"
+            release="$(node -p "![].concat(JSON.parse(require('fs').readFileSync(process.argv[1], 'utf8'))).includes(process.argv[2])" "$RUNNER_TEMP/versions.json" "$version")"
+          fi
+          echo "release=$release" >> "$GITHUB_OUTPUT"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "$name@$version: release=$release" >> "$GITHUB_STEP_SUMMARY"
+  publish:
+    needs: target
+    if: needs.target.outputs.release == 'true'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
       id-token: write
     steps:
       - uses: actions/checkout@v7
@@ -30,11 +76,29 @@ jobs:
           node-version: 24
       - run: npm install --global npm@11.21.0
       - run: pnpm install --frozen-lockfile
+      - name: Create or verify the immutable release tag
+        if: github.event_name == 'push' && github.ref_type == 'branch'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ needs.target.outputs.tag }}
+        run: |
+          set -euo pipefail
+          test "$RELEASE_TAG" = "v$(node -p "require('./package.json').version")"
+          main="$(git ls-remote --exit-code origin refs/heads/main | cut -f1)"
+          test "$main" = "$GITHUB_SHA"
+          git fetch --tags origin
+          if git rev-parse --verify --quiet "refs/tags/$RELEASE_TAG"; then
+            test "$(git rev-parse "$RELEASE_TAG^{commit}")" = "$GITHUB_SHA"
+          else
+            gh api -X POST "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/tags/$RELEASE_TAG" -f sha="$GITHUB_SHA"
+            git fetch --tags origin
+          fi
       - name: Check release identity and registry
         id: registry
         env:
           EXPECTED_PACKAGE: '@kubohiroya/turbowarp-app-template'
-          REQUESTED_TAG: ${{ inputs.tag || github.ref_name }}
+          REQUESTED_TAG: ${{ needs.target.outputs.tag }}
         run: node scripts/check-npm-release.mjs
       # prepack runs the complete package verification before stable publication.
       - name: Publish with the configured npm trusted publisher
