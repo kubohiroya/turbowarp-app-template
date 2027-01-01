@@ -34,7 +34,7 @@ turbowarp-app-templateから生成した初期雛形です。用途固有の機�
 
 ## 構成と開発
 
-Node.js >=24、pnpm 11.28.8。
+Node.js >=24、pnpm 12.31.0。
 
 ```bash
 npm install --global corepack@latest
