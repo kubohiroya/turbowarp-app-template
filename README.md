@@ -34,7 +34,7 @@ The only actual dependency is turbowarp-app-shell 0.6.1 in package.json. The use
 
 ## Layout and development
 
-Node.js >=24, pnpm 11.28.8.
+Node.js >=24, pnpm 12.31.0.
 
 ```bash
 npm install --global corepack@latest
